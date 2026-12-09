@@ -2,11 +2,31 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 set -euo pipefail
 
+# scripts/package.sh                   build, sign, notarise and write dist/MasteringWizard-macOS.zip
+# scripts/package.sh --skip-notarize   sign only, for local testing
+# scripts/package.sh --publish         package, then tag v<version>, push the tag and create the GitHub
+#                                      release with the zip (needs gh, signed in, a clean and pushed main,
+#                                      and a version not yet tagged). Notes come from RELEASE_NOTES.md at the
+#                                      top of the repository if it exists, or a short default.
+# The zip's name carries no version, so
+# https://github.com/symb1ant/mastering-wizard-clap/releases/latest/download/MasteringWizard-macOS.zip
+# always fetches the newest release.
+
 root="$(cd "$(dirname "$0")/.." && pwd)"
 profile="${NOTARY_PROFILE:-mastering-wizard}"
+repo="symb1ant/mastering-wizard-clap"
 notarise=1
-if [[ "${1:-}" == "--skip-notarize" ]]; then
-    notarise=0
+publish=0
+for arg in "$@"; do
+    case "$arg" in
+        --skip-notarize) notarise=0 ;;
+        --publish) publish=1 ;;
+        *) echo "unknown option: $arg" >&2; exit 2 ;;
+    esac
+done
+if [[ $publish -eq 1 && $notarise -eq 0 ]]; then
+    echo "--publish needs a notarised build; drop --skip-notarize." >&2
+    exit 2
 fi
 
 cd "$root"
@@ -17,7 +37,9 @@ bundles="$stage/bundles"
 apps="$stage/apps"
 package_name="Mastering Wizard $version"
 package="$stage/$package_name"
-output="$root/dist/MasteringWizard-$version-macOS.zip"
+asset="MasteringWizard-macOS.zip"   # version-independent release asset name
+output="$root/dist/$asset"
+tag="v$version"
 
 step() { printf '\n==> %s\n' "$*"; }
 
@@ -81,6 +103,22 @@ copy_licences() {
     cp -X "$extensions/clap-libs/clap-helpers/LICENSE" "$dest/clap-helpers-LICENSE.txt"
     cp -X "$extensions/LICENSE.md" "$dest/clap-juce-extensions-LICENSE.md"
 }
+
+if [[ $publish -eq 1 ]]; then
+    # Check everything a release needs before spending time on a build and notarisation.
+    step "check release $tag can be published"
+    command -v gh > /dev/null || { echo "--publish needs the GitHub CLI (brew install gh)." >&2; exit 1; }
+    gh auth status > /dev/null 2>&1 || { echo "sign in to GitHub first: gh auth login" >&2; exit 1; }
+    [[ "$(git branch --show-current)" == main ]] || { echo "publish from main." >&2; exit 1; }
+    [[ -z "$(git status --porcelain)" ]] || { echo "the working tree has uncommitted changes; commit or stash them first." >&2; exit 1; }
+    git fetch -q origin main
+    [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || { echo "main is not the same as origin/main; push (or pull) first." >&2; exit 1; }
+    if git rev-parse -q --verify "refs/tags/$tag" > /dev/null || git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null 2>&1; then
+        echo "tag $tag already exists; raise the version in CMakeLists.txt first." >&2
+        exit 1
+    fi
+    echo "will publish $tag to $repo"
+fi
 
 step "check signing identity and notary profile"
 identity="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application:[^"]*\)".*/\1/p' | head -n1)}"
@@ -160,6 +198,29 @@ step "gatekeeper assessment"
 for app in "$package/Install Mastering Wizard.app" "$package/Uninstall Mastering Wizard.app" "$bundles/Mastering Wizard.app"; do
     spctl --assess --type execute -vv "$app" 2>&1 || true
 done
+
+if [[ $publish -eq 1 ]]; then
+    step "publish $tag"
+    notes="$root/dist/release-notes.md"
+    if [[ -f "$root/RELEASE_NOTES.md" ]]; then
+        cp "$root/RELEASE_NOTES.md" "$notes"
+    else
+        cat > "$notes" <<NOTES
+Mastering Wizard $version for macOS: a free mastering plugin in CLAP format, with a standalone app.
+
+**Requirements:** macOS 12 or newer on Apple Silicon, and a CLAP host such as Bitwig Studio (or use the standalone app).
+
+**To install:** download \`$asset\`, unzip it and double-click "Install Mastering Wizard". The plugin goes in \`~/Library/Audio/Plug-Ins/CLAP\` and the app in \`~/Applications\`; then rescan plugins in your host. "Uninstall Mastering Wizard" removes both. Everything is signed and notarised by Apple.
+
+Licensed under AGPL-3.0-or-later. Provided as is, with no warranty and no support; issues and pull requests aren't monitored.
+NOTES
+    fi
+    git tag -a "$tag" -m "Mastering Wizard $version"
+    git push origin "refs/tags/$tag"
+    gh release create "$tag" "$output" --repo "$repo" --title "$version" --notes-file "$notes" --verify-tag
+    echo "published: https://github.com/$repo/releases/tag/$tag"
+    echo "latest download: https://github.com/$repo/releases/latest/download/$asset"
+fi
 
 step "done"
 echo "$output"
