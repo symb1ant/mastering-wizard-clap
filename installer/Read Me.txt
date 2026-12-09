@@ -1,0 +1,21 @@
+Mastering Wizard @VERSION@ for macOS (Apple Silicon)
+
+To install
+  Double-click "Install Mastering Wizard". It puts:
+    - the CLAP plugin in   ~/Library/Audio/Plug-Ins/CLAP/Mastering Wizard.clap
+    - the standalone app in ~/Applications/Mastering Wizard.app
+  Then rescan plugins in Bitwig.
+
+To update
+  Run the installer from a newer zip. It replaces the old copies.
+
+To remove
+  Double-click "Uninstall Mastering Wizard". It deletes only those two items.
+
+Licence
+  Free software under the GNU AGPL v3 or later; see LICENSE.txt and
+  AGPL-3.0.txt. Source: https://github.com/symb1ant/mastering-wizard-clap
+  Third-party software is listed in "Third-party notices.txt", with the full
+  texts in the "Licences" folder.
+
+Everything is signed with Developer ID and notarised by Apple.

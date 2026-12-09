@@ -1,0 +1,29 @@
+Mastering Wizard
+Copyright (c) 2026 symb1ant
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version (SPDX: AGPL-3.0-or-later).
+
+The full licence text is in AGPL-3.0.txt in this download and in LICENSE in
+the source repository. The source code is at:
+
+  https://github.com/symb1ant/mastering-wizard-clap
+
+This program is provided "as is", without warranty of any kind, and without
+support. Its suggestions are a starting point, not a guarantee: check your
+results by ear, keep copies of your original audio, and keep monitoring at a
+safe level, since processing can change loudness suddenly.
+
+Forks are welcome, but a modified version must use another name: not
+"Mastering Wizard", "Symbiant Music" or "symb1ant".
+
+CLAP is an open standard by the free-audio project. Bitwig is a trademark of
+Bitwig GmbH. Apple, Mac and macOS are trademarks of Apple Inc. Spotify, Apple
+Music and YouTube are trademarks of their owners and are named only to describe
+loudness targets. This software is independent and is not affiliated with,
+endorsed by or supported by any of them.
+
+Parts of this software are licensed separately by their authors. See
+"Third-party notices.txt" and the "Licences" folder.

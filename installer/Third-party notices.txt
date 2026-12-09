@@ -1,0 +1,45 @@
+Mastering Wizard - Third-party notices
+
+Mastering Wizard is licensed under the GNU AGPL v3 or later and includes the
+following third-party software. Each is used under the licence named below.
+The full licence texts are in the "Licences" folder of this download.
+
+JUCE
+  Copyright (c) Raw Material Software Limited
+  Used under the GNU Affero General Public License, version 3.
+  https://juce.com
+
+  JUCE includes the following components, which are compiled into this
+  software:
+    zlib            Copyright (c) Jean-loup Gailly and Mark Adler. zlib licence.
+    libpng          Copyright (c) the PNG Reference Library Authors. libpng licence.
+    jpeglib         This software is based in part on the work of the
+                    Independent JPEG Group.
+    HarfBuzz        Copyright (c) Google, Inc., Ebrahim Byagowi, Facebook, Inc.
+                    and others. Old MIT licence.
+    SheenBidi       Copyright (c) 2014-2025 Muhammad Tayyab Akram.
+                    Apache License 2.0.
+
+CLAP and clap-helpers
+  Copyright (c) 2021 Alexandre Bique. MIT licence.
+  https://github.com/free-audio/clap
+
+clap-juce-extensions
+  Copyright (c) 2019-2020 Paul Walker. MIT licence.
+  https://github.com/free-audio/clap-juce-extensions
+
+Fonts, each licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org):
+
+  Inter
+    Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+  JetBrains Mono
+    Copyright 2020 The JetBrains Mono Project Authors
+    (https://github.com/JetBrains/JetBrainsMono)
+  Space Grotesk
+    Copyright 2020 The Space Grotesk Project Authors
+    (https://github.com/floriankarsten/space-grotesk)
+
+  The fonts are embedded in the plugin as static instances of the original
+  variable fonts. They remain under the SIL Open Font License and may not be
+  sold on their own.
