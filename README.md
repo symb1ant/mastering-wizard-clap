@@ -2,6 +2,8 @@
 
 A free mastering plugin for macOS, in CLAP format with a standalone app. It listens to the loudest part of a mix, measures loudness (EBU R128 / ITU-R BS.1770), true peak and tonal balance, then suggests EQ, glue compression and true-peak limiter settings for a chosen target. You can accept or adjust each suggestion and compare the result with the original at matched loudness.
 
+**Download and screenshots:** [symbiant.studio/mastering-wizard](https://symbiant.studio/mastering-wizard/)
+
 ![The Review step: a tonal balance chart beside four suggested changes, each with a one-line reason](docs/screenshot.jpg)
 
 Targets:
