@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      PRESET: debug
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ninja
+        run: brew install ninja
+
+      # JUCE, clap-juce-extensions and Catch2 are fetched by CPM into .cpm-cache
+      # (CMakePresets.json sets CPM_SOURCE_CACHE). Keyed on the files that pin them.
+      - name: Cache CPM sources
+        uses: actions/cache@v4
+        with:
+          path: .cpm-cache
+          key: cpm-${{ runner.os }}-${{ hashFiles('CMakeLists.txt', 'cmake/CPM.cmake') }}
+          restore-keys: cpm-${{ runner.os }}-
+
+      # Configure, build (ad-hoc signed), unit tests, clap-validator and the
+      # offline render harness. No certificates or secrets are needed.
+      - name: Full check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: scripts/check.sh
