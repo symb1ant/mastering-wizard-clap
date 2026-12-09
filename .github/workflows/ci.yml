@@ -28,7 +28,7 @@ jobs:
       # JUCE, clap-juce-extensions and Catch2 are fetched by CPM into .cpm-cache
       # (CMakePresets.json sets CPM_SOURCE_CACHE). Keyed on the files that pin them.
       - name: Cache CPM sources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cpm-cache
           key: cpm-${{ runner.os }}-${{ hashFiles('CMakeLists.txt', 'cmake/CPM.cmake') }}
