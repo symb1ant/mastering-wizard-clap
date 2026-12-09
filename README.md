@@ -52,7 +52,7 @@ Use the `release` preset for an optimised build. Each build copies `Mastering Wi
 xcrun notarytool store-credentials mastering-wizard --apple-id <your Apple ID> --team-id <your team ID>
 ```
 
-`scripts/package.sh --skip-notarize` signs without notarising, for local testing. `scripts/package.sh --publish` packages as above, then tags `v<version>` (the version in `CMakeLists.txt`), pushes the tag and creates the GitHub release with the zip; it needs `gh`, signed in, a clean and pushed `main`, and a version not yet tagged. Release notes come from `RELEASE_NOTES.md` if it exists, or a short default. The zip's name has no version, so [this link](https://github.com/symb1ant/mastering-wizard-clap/releases/latest/download/MasteringWizard-macOS.zip) always downloads the newest release. If you distribute a fork, change the bundle and CLAP identifiers in `CMakeLists.txt` and `scripts/package.sh` as well as the name.
+`scripts/package.sh --skip-notarize` signs without notarising, for local testing. `scripts/package.sh --publish` first runs `scripts/check.sh` and stops if it fails (there is no CI, so this is the check), then packages as above, tags `v<version>` (the version in `CMakeLists.txt`), pushes the tag and creates the GitHub release with the zip; it needs `gh`, signed in, a clean and pushed `main`, and a version not yet tagged. Release notes come from `RELEASE_NOTES.md` if it exists, or a short default. The zip's name has no version, so [this link](https://github.com/symb1ant/mastering-wizard-clap/releases/latest/download/MasteringWizard-macOS.zip) always downloads the newest release. If you distribute a fork, change the bundle and CLAP identifiers in `CMakeLists.txt` and `scripts/package.sh` as well as the name.
 
 ## Licence and naming
 

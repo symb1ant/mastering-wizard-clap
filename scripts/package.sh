@@ -4,7 +4,7 @@ set -euo pipefail
 
 # scripts/package.sh                   build, sign, notarise and write dist/MasteringWizard-macOS.zip
 # scripts/package.sh --skip-notarize   sign only, for local testing
-# scripts/package.sh --publish         package, then tag v<version>, push the tag and create the GitHub
+# scripts/package.sh --publish         run scripts/check.sh (every test), package, then tag v<version>, push the tag and create the GitHub
 #                                      release with the zip (needs gh, signed in, a clean and pushed main,
 #                                      and a version not yet tagged). Notes come from RELEASE_NOTES.md at the
 #                                      top of the repository if it exists, or a short default.
@@ -117,7 +117,8 @@ if [[ $publish -eq 1 ]]; then
         echo "tag $tag already exists; raise the version in CMakeLists.txt first." >&2
         exit 1
     fi
-    echo "will publish $tag to $repo"
+    echo "will publish $tag to $repo; running the full check first"
+    "$root/scripts/check.sh" || { echo "not publishing: the check failed." >&2; exit 1; }
 fi
 
 step "check signing identity and notary profile"
