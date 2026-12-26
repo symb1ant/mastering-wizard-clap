@@ -6,6 +6,7 @@
 #include "dsp/MasteringChain.h"
 #include "dsp/LoudnessMeter.h"
 #include "dsp/TonalBalance.h"
+#include "wizard/LearnCompletion.h"
 #include "wizard/Suggestions.h"
 #include "util/LatestValue.h"
 
@@ -88,6 +89,7 @@ public:
 
     void startLearn();
     bool stopLearn();
+    bool pollLearn();
     bool isLearning() const noexcept { return learning.load(); }
     void resetLiveMeter();
 
@@ -216,6 +218,7 @@ private:
     mw::util::LatestValue<LearnSnapshot> learnSnapshots;
     mw::dsp::LoudnessMeter::Snapshot lastLive;
     LearnSnapshot lastLearn;
+    mw::wizard::LearnCompletion learnCompletion;
 
     mw::analysis::TonalSnapshot lastTonal;
     mw::dsp::tonal::ReferenceCurve reference;

@@ -215,5 +215,6 @@ void MasteringWizardEditor::timerCallback()
 {
     if (snapshotMode)
         return;
+    wizard.pollLearn();
     refresh (collectState());
 }

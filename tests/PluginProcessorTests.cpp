@@ -209,6 +209,30 @@ LearnedAnalysis learnCase1 (MasteringWizardProcessor& p)
 }
 }
 
+TEST_CASE ("Learn stops on its own once the mix has settled", "[processor][learn]")
+{
+    juce::ScopedJuceInitialiser_GUI init;
+    MasteringWizardProcessor p;
+    p.prepareToPlay (testSampleRate, testBlockSize);
+
+    p.startLearn();
+    mw::test::StereoSignal opening;
+    opening.appendSine (5.0, -12.0);
+    run (p, opening);
+    CHECK_FALSE (p.pollLearn());
+    CHECK (p.isLearning());
+
+    mw::test::StereoSignal rest;
+    rest.appendSine (20.0, -12.0);
+    run (p, rest);
+    CHECK (p.pollLearn());
+    CHECK_FALSE (p.isLearning());
+
+    const auto learned = p.getLearned();
+    REQUIRE (learned.valid);
+    CHECK (learned.values.seconds >= 20.0);
+}
+
 TEST_CASE ("Learn captures loudness of the played section", "[processor][learn]")
 {
     juce::ScopedJuceInitialiser_GUI init;

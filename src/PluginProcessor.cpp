@@ -656,6 +656,7 @@ void MasteringWizardProcessor::startLearn()
 {
     const auto session = requestedSession.fetch_add (1, std::memory_order_acq_rel) + 1;
     tonalAnalyser.beginSession (session);
+    learnCompletion.reset();
     learning.store (true, std::memory_order_release);
     pendingCommands.fetch_or (startLearnCommand, std::memory_order_release);
 }
@@ -679,6 +680,15 @@ bool MasteringWizardProcessor::stopLearn()
     learned.values = lastLearn.values;
     learned.bandLevelsDb = bands;
     return true;
+}
+
+bool MasteringWizardProcessor::pollLearn()
+{
+    if (! learning.load (std::memory_order_acquire))
+        return false;
+    if (! learnCompletion.update (readLearnSnapshot()))
+        return false;
+    return stopLearn();
 }
 
 void MasteringWizardProcessor::refreshTonal() noexcept

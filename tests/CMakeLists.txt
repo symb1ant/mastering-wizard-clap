@@ -19,6 +19,7 @@ add_executable(MasteringWizardTests
     dsp/TruePeakLimiterTests.cpp
     util/LatestValueTests.cpp
     util/StereoFifoTests.cpp
+    wizard/LearnCompletionTests.cpp
     wizard/WizardTests.cpp
 )
 

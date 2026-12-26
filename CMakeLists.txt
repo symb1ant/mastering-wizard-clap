@@ -45,6 +45,7 @@ add_library(MasteringWizardDsp STATIC
     src/dsp/TonalBalance.cpp
     src/dsp/TruePeakDetector.cpp
     src/dsp/TruePeakLimiter.cpp
+    src/wizard/LearnCompletion.cpp
     src/wizard/Suggestions.cpp
 )
 

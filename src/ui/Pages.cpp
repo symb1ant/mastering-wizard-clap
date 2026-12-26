@@ -68,13 +68,13 @@ void LearnPage::update (const UiState& s)
     if (s.learning)
     {
         learnButton.setState (true, duration (s.learnProgress.seconds));
-        hint = "Listening. Press Stop once the loudest part of your track has played.";
+        hint = "Listening. Learn stops on its own once it has heard enough, or press Stop.";
     }
     else
     {
         learnButton.setState (false, learned ? "Learned " + duration (s.learned.values.seconds) : "Ready");
         hint = learned ? "Press Learn again to replace these results, or go on to choose a target."
-                       : "Press Learn, play the loudest part of your track, then press Stop.";
+                       : "Press Learn and play the loudest part of your track. Learn stops on its own once it has heard enough.";
     }
 
     const auto& values = s.learning ? s.learnProgress : s.learned.values;
